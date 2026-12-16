@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Prism Studio download page v1.0.0 -->
+<!-- Prism Studio download page v1.0.1 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -64,6 +64,19 @@
     :focus-visible { outline: 2px solid var(--text-1); outline-offset: 4px }
     [hidden] { display: none }
     small { display: block; margin-top: 14px; font-size: var(--fs-xs); color: var(--text-2) }
+    aside {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+      color: var(--text-2);
+    }
+    h2 { margin: 0; font-size: var(--fs-lg); color: var(--text-1) }
+    ol { margin: 12px 0; padding-left: 22px }
+    li + li { margin-top: 8px }
+    li::marker, strong { color: var(--text-1); font-weight: 600 }
+    samp { display: block; font: var(--fs-xs)/1.6 var(--font-mono); overflow-wrap: anywhere; color: var(--text-1) }
+    aside p { margin: 0; font-size: var(--fs-xs) }
   </style>
 </head>
 <body>
@@ -105,6 +118,17 @@
       </a>
       <button id="retry" hidden>Try again</button>
       <small>Windows x64 · EXE installer</small>
+      <aside id="install-help" hidden aria-labelledby="install-title">
+        <h2 id="install-title">Seeing “Windows protected your PC”?</h2>
+        <ol>
+          <li>Select <strong>More info</strong> in the Windows warning.</li>
+          <li>Check that the app name matches the installer you downloaded from this page.
+            <samp id="filename"></samp>
+          </li>
+          <li>If you trust the source and have approval to install Prism Studio, select <strong>Run anyway</strong>.</li>
+        </ol>
+        <p>If the name differs, you’re unsure, or Windows doesn’t offer that option, stop and contact IT.</p>
+      </aside>
       <noscript>Enable JavaScript to find the latest installer.</noscript>
     </section>
   </main>
@@ -113,11 +137,12 @@
     const link = document.getElementById('download');
     const statusLine = document.getElementById('status');
     const retry = document.getElementById('retry');
+    const installHelp = document.getElementById('install-help');
     let checkedAt = 0;
 
     async function checkRelease(autoDownload = false) {
       checkedAt = Date.now();
-      link.hidden = retry.hidden = true;
+      link.hidden = retry.hidden = installHelp.hidden = true;
       link.removeAttribute('href');
       statusLine.textContent = 'Checking the latest version…';
       try {
@@ -138,7 +163,8 @@
         }
         link.href = 'https://github.com/' + repo + '/releases/download/' + tag + '/' + name;
         statusLine.textContent = tag + ' · ' + (installer.size / 1000000).toFixed(1) + ' MB';
-        link.hidden = false;
+        document.getElementById('filename').textContent = name;
+        link.hidden = installHelp.hidden = false;
         if (autoDownload) location.replace(link.href);
       } catch {
         statusLine.textContent = 'Couldn’t check GitHub for the latest installer. Try again in a minute.';
