@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Prism Studio download page v1.0.1 -->
+<!-- Prism Studio download page v1.0.2 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -43,7 +43,7 @@
     h1 { margin: 0; font-size: var(--fs-4xl); letter-spacing: var(--ls-normal); text-transform: uppercase }
     h1 span { font-weight: 350 }
     p { margin: 8px 0 24px; color: var(--text-2); font-variant-numeric: tabular-nums }
-    a, button {
+    #download, button {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -60,7 +60,7 @@
       text-decoration: none;
       transition: background var(--t-default);
     }
-    :is(a, button):hover { background: var(--red-hover) }
+    :is(#download, button):hover { background: var(--red-hover) }
     :focus-visible { outline: 2px solid var(--text-1); outline-offset: 4px }
     [hidden] { display: none }
     small { display: block; margin-top: 14px; font-size: var(--fs-xs); color: var(--text-2) }
@@ -72,11 +72,11 @@
       color: var(--text-2);
     }
     h2 { margin: 0; font-size: var(--fs-lg); color: var(--text-1) }
-    ol { margin: 12px 0; padding-left: 22px }
-    li + li { margin-top: 8px }
+    ol { margin: 16px 0 0; padding-left: 22px }
+    li + li { margin-top: 22px }
     li::marker, strong { color: var(--text-1); font-weight: 600 }
-    samp { display: block; font: var(--fs-xs)/1.6 var(--font-mono); overflow-wrap: anywhere; color: var(--text-1) }
-    aside p { margin: 0; font-size: var(--fs-xs) }
+    li a { display: block; margin: 10px 0 0 -22px; border-radius: var(--r-sm); cursor: zoom-in }
+    li img { display: block; width: 100%; height: auto; border-radius: inherit }
   </style>
 </head>
 <body>
@@ -121,13 +121,17 @@
       <aside id="install-help" hidden aria-labelledby="install-title">
         <h2 id="install-title">Seeing “Windows protected your PC”?</h2>
         <ol>
-          <li>Select <strong>More info</strong> in the Windows warning.</li>
-          <li>Check that the app name matches the installer you downloaded from this page.
-            <samp id="filename"></samp>
+          <li>Select <strong>More info</strong> in the Windows warning.
+            <a href="smartscreen-more-info.png" target="_blank" rel="noopener">
+              <img src="smartscreen-more-info.png" width="532" height="499" alt="Enlarge Windows warning with More info below the message on the left">
+            </a>
           </li>
-          <li>If you trust the source and have approval to install Prism Studio, select <strong>Run anyway</strong>.</li>
+          <li>If you trust the source and have approval to install Prism Studio, select <strong>Run anyway</strong>.
+            <a href="smartscreen-run-anyway.png" target="_blank" rel="noopener">
+              <img src="smartscreen-run-anyway.png" width="532" height="499" alt="Enlarge example showing Run anyway beside Don’t run at the bottom of the Windows warning">
+            </a>
+          </li>
         </ol>
-        <p>If the name differs, you’re unsure, or Windows doesn’t offer that option, stop and contact IT.</p>
       </aside>
       <noscript>Enable JavaScript to find the latest installer.</noscript>
     </section>
@@ -163,7 +167,6 @@
         }
         link.href = 'https://github.com/' + repo + '/releases/download/' + tag + '/' + name;
         statusLine.textContent = tag + ' · ' + (installer.size / 1000000).toFixed(1) + ' MB';
-        document.getElementById('filename').textContent = name;
         link.hidden = installHelp.hidden = false;
         if (autoDownload) location.replace(link.href);
       } catch {
